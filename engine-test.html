@@ -1,0 +1,32 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>test</title></head>
+<body>
+<pre id="out">hisoblanmoqda...</pre>
+<script src="chess.js"></script>
+<script>
+function perft(st, d) {
+  if (d === 0) return 1;
+  let n = 0;
+  for (const m of legalMoves(st)) n += perft(applyMove(st, m), d - 1);
+  return n;
+}
+const lines = [];
+const start = newGame();
+lines.push('start d1=' + perft(start, 1) + ' (kerak 20)');
+lines.push('start d2=' + perft(start, 2) + ' (kerak 400)');
+lines.push('start d3=' + perft(start, 3) + ' (kerak 8902)');
+lines.push('start d4=' + perft(start, 4) + ' (kerak 197281)');
+const kiwi = parseFEN('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1');
+lines.push('kiwipete d1=' + perft(kiwi, 1) + ' (kerak 48)');
+lines.push('kiwipete d2=' + perft(kiwi, 2) + ' (kerak 2039)');
+const ep = parseFEN('8/8/8/8/3Pp3/8/8/K6k b - d3 0 1');
+lines.push('ep d1=' + perft(ep, 1) + ' (kerak 5)');
+const p3 = parseFEN('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1');
+lines.push('p3 d2=' + perft(p3, 2) + ' (kerak 191), d3=' + perft(p3, 3) + ' (kerak 2812)');
+const p4 = parseFEN('r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1');
+lines.push('p4 d2=' + perft(p4, 2) + ' (kerak 264), d3=' + perft(p4, 3) + ' (kerak 9467)');
+const p5 = parseFEN('rnbq1k1r/pp1Pbppp/2p5/8/2B5/8/PPP1NnPP/RNBQK2R w KQ - 1 8');
+lines.push('p5 d2=' + perft(p5, 2) + ' (kerak 1486)');
+document.getElementById('out').textContent = lines.join('\n');
+</script>
+</body></html>

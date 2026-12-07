@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shaxmat — Navi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== MENYU ===== -->
+    <section id="menu" class="screen">
+      <h1 class="logo">♞ Shaxmat</h1>
+      <p class="sub">O‘yna, o‘rgan va darajangni oshir!</p>
+
+      <div class="level-card">
+        <div class="level-row">
+          <span>Darajangiz</span>
+          <strong id="menuLevel">1</strong>
+        </div>
+        <div class="stars" id="menuStars">⭐</div>
+        <div class="level-row small">
+          <span>G‘alabalar</span>
+          <span id="menuWins">0</span>
+        </div>
+        <div class="level-row small">
+          <span>Keyingi raqib</span>
+          <span id="menuNext">Yangi boshlovchi</span>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button class="btn primary" data-mode="ai">🤖 Kompyuter bilan o‘ynash</button>
+        <button class="btn" data-mode="local">👥 Bir qurilmada 2 kishi</button>
+        <button class="btn" data-mode="online">🌐 Onlayn do‘stim bilan</button>
+      </div>
+
+      <p class="hint-text">Har safar kompyuterni yutsangiz darajangiz 1 ga oshadi — raqib ham kuchayadi.</p>
+    </section>
+
+    <!-- ===== ONLAYN ===== -->
+    <section id="online" class="screen hidden">
+      <h2>🌐 Onlayn o‘yin</h2>
+      <p class="sub">Do‘stingiz bilan kod orqali o‘ynang. Ikkalangizda ham internet kerak.</p>
+
+      <button id="createRoom" class="btn primary">Xona yaratish (men oq bo‘laman)</button>
+
+      <div id="roomCode" class="room-code">
+        <span class="code-label">Sizning xona kodingiz — do‘stingizga yuboring:</span>
+        <span id="roomCodeValue" class="code-value">0000</span>
+        <button id="copyCode" class="copy-btn">📋 Kodni nusxalash</button>
+      </div>
+
+      <div class="join-box">
+        <input id="joinCode" type="text" inputmode="numeric" maxlength="4" placeholder="KOD" />
+        <button id="joinRoom" class="btn">Qo‘shilish</button>
+      </div>
+
+      <p id="onlineStatus" class="status-line">Xona yarating yoki do‘stingizning kodini kiriting.</p>
+      <button id="onlineBack" class="btn ghost">← Menyuga qaytish</button>
+    </section>
+
+    <!-- ===== O'YIN ===== -->
+    <section id="game" class="screen hidden">
+      <div class="game-top">
+        <button id="backToMenu" class="btn ghost small">← Menyu</button>
+        <div id="modeLabel" class="mode-label"></div>
+        <button id="newGame" class="btn ghost small">Yangi o‘yin</button>
+      </div>
+
+      <div class="game-body">
+        <div class="board-area">
+          <div id="board" class="board"></div>
+        </div>
+
+        <aside class="side">
+          <div id="turnInfo" class="turn-info">Navbat: Oq</div>
+          <p id="statusLine" class="status-line"></p>
+          <div class="side-buttons">
+            <button id="hintBtn" class="btn small">💡 Maslahat</button>
+            <button id="undoBtn" class="btn small">↩ Orqaga</button>
+          </div>
+          <div class="moves-box">
+            <div class="moves-title">Yurishlar</div>
+            <ol id="moveList" class="move-list"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- promotsiya oynasi -->
+  <div id="promo" class="overlay hidden">
+    <div class="dialog">
+      <p>Piyoda oxirgi qatorga yetdi. Qaysi donaga aylantiramiz?</p>
+      <div class="promo-buttons" id="promoButtons"></div>
+    </div>
+  </div>
+
+  <!-- natija oynasi -->
+  <div id="banner" class="overlay hidden">
+    <div class="dialog">
+      <h3 id="bannerTitle">Mat!</h3>
+      <p id="bannerText"></p>
+      <div class="dialog-buttons">
+        <button id="againBtn" class="btn primary">Yana o‘ynash</button>
+        <button id="menuBtn" class="btn">Menyu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="peerjs.min.js"></script>
+  <script src="chess.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
